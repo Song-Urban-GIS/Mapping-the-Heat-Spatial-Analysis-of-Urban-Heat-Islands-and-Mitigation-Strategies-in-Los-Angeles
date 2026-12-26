@@ -47,6 +47,6 @@ The combined tract layer is public: [LA County Heat, Tree Canopy and Income by C
 
 Created by Jeonghyun Song, B.A. Urban Studies, University of California, Irvine.
 
-This project began as coursework for Technology and Smart Cities (Winter 2025). It was rebuilt in December 2026 with tract-level data and new maps in ArcGIS Online. AI tools assisted with the calculations and editing.
+This project began as coursework for Technology and Smart Cities (Winter 2025). It was rebuilt in December 2026 with tract-level data and new maps in ArcGIS Online.
 
 Related project: [Quantifying Green Equity](https://storymaps.arcgis.com/stories/73f87fce185d4cc9b179c98cbc165b47), on tree canopy and income in Los Angeles.
