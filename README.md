@@ -1,37 +1,52 @@
-# Mapping the Heat: Spatial Analysis of Urban Heat Islands and Mitigation Strategies in Los Angeles
+# Mapping the Heat in Los Angeles
 
-GIS-based investigation into Urban Heat Island (UHI) intensity in LA County. 
-This project correlates Land Surface Temperature (LST) with tree canopy coverage and socioeconomic vulnerability to propose targeted, data-driven urban cooling interventions.
+A census-tract analysis of heat, tree canopy, and household income across Los Angeles County. It asks a practical question: where should cooling measures come first?
 
+**[View the interactive StoryMap](https://arcg.is/0uz0ya1)**
 
-> **[👉 View Live ArcGIS StoryMap Here](https://arcg.is/0uz0ya1)**
+![Map of Los Angeles census tracts by how many of three conditions they meet: high heat, low tree canopy, and low income](map_priority_tracts.jpg)
 
+*Dark red tracts are in the hottest, lowest-canopy, and lowest-income quarters of the county at the same time.*
 
-## 📖 Project Background
+## Key findings
 
-Los Angeles is one of the most heat-vulnerable cities in the U.S.
-This project leverages ArcGIS Pro to analyze the spatial distribution of Urban Heat Islands (UHIs) and their relationship with urban infrastructure and social equity.
+- **101 of 2,454 tracts** meet all three conditions. About **390,000 people** live in them, mostly in South LA and Southeast LA County.
+- Average heat severity is **2.58** (on a 0–5 scale) in the lowest-income quarter of tracts and **1.23** in the highest-income quarter.
+- Tree canopy covers **11.1%** of the land in the lowest-income quarter and **23.2%** in the highest-income quarter.
+- 99 of the 101 priority tracts also score at or above the 75th percentile in the draft CalEnviroScreen 5.0.
 
+![Heat severity map of the Los Angeles area, summer 2025](map_heat_severity.jpg)
 
-## 🎯 Key Objectives
+*Areas with no color are at or below the city average, or outside the urban area.*
 
- **Identify Hotspots:** Pinpoint areas experiencing significantly higher surface temperatures ($5-10^{\circ}F$ above average) using Landsat Surface Temperature data from NASA.
- 
- **Correlation Study:** Analyze the inverse relationship between tree canopy coverage and UHI intensity.
- 
- **Equity Analysis:** Overlap heat maps with socioeconomic data to identify vulnerable populations.
+## Data
 
- **Suitability Mapping:** Propose optimal locations for tree planting and cooling centers.
+| Dataset | Source |
+| --- | --- |
+| [Heat severity, summer 2025](https://www.arcgis.com/home/item.html?id=3fc192ec2582417e95bc833b6c6cbef8) (derived from Landsat 8) | Trust for Public Land |
+| [Tree canopy by census tract](https://www.arcgis.com/home/item.html?id=87ed4ed088f14b07be2dcff51500f68f) (2020 imagery) | Los Angeles County Enterprise GIS |
+| Median household income (ACS 5-year estimates) | U.S. Census Bureau |
+| [CalEnviroScreen 5.0](https://data.ca.gov/dataset/draft-calenviroscreen-5-0) (draft, 2026) | California OEHHA |
 
+The combined tract layer is public: [LA County Heat, Tree Canopy and Income by Census Tract](https://www.arcgis.com/home/item.html?id=d082dbfd20a445a99a9a62cf27a1895e).
 
-<img width="1765" height="873" alt="Screenshot 2026-01-20 at 11 51 22 PM" src="https://github.com/user-attachments/assets/04eb755d-ab3f-4773-8d6e-5af3d0c5731f" />
+## Method
 
-[NASA Landsat Surface Temperature Map of Los Angeles]
+1. Averaged the heat severity raster within each census tract, counting areas at or below the city average as 0.
+2. Joined heat, tree canopy, and median household income by tract ID.
+3. Compared average heat and canopy across income groups and measured rank correlations.
+4. Marked tracts in the hottest quarter, the lowest-canopy quarter (10% or less), and the lowest-income quarter ($66,565 or less), then counted how many conditions each tract meets.
 
-<img width="1765" height="873" alt="Screenshot 2026-01-20 at 11 53 45 PM" src="https://github.com/user-attachments/assets/72e075c8-d8c3-4997-8fef-ec72c5f6b3b2" />
+## Limitations
 
-[Correlation between Tree Canopy Coverage and UHI Intensity in LA]
+- The heat data describe relative surface heat seen by satellite, not the air temperature people feel.
+- The priority tracts depend on cutoffs within this dataset. Different cutoffs would change the list.
+- The analysis shows correlation, not cause. Distance from the coast, elevation, and building density were not tested.
 
-<img width="1765" height="873" alt="Screenshot 2026-01-20 at 11 55 33 PM" src="https://github.com/user-attachments/assets/01222296-bc80-4e05-8228-29fe238fa1d8" />
+## About
 
-[GIS Suitability Model for Urban Tree Planting in LA County]
+Created by Jeonghyun Song, B.A. Urban Studies, University of California, Irvine.
+
+This project began as coursework for Technology and Smart Cities (Winter 2025). It was rebuilt in December 2026 with tract-level data and new maps in ArcGIS Online. AI tools assisted with the calculations and editing.
+
+Related project: [Quantifying Green Equity](https://storymaps.arcgis.com/stories/73f87fce185d4cc9b179c98cbc165b47), on tree canopy and income in Los Angeles.
